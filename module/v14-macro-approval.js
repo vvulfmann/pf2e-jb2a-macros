@@ -27,11 +27,16 @@ function isBundledMacro(macro) {
 async function isBundledMacroOrCopy(macro) {
   if (macro?.type !== "script") return false
   if (isBundledMacro(macro)) return true
-  if (macro.pack || !macro.id) return false
+  if (macro.pack) return false
   const pack = game.packs.get(MODULE_PACK)
   if (!pack) return false
-  if (!(await pack.getIndex()).has(macro.id)) return false
-  const original = await pack.getDocument(macro.id)
+  // Match by id, or by name in case the copy did not keep its id.
+  const index = await pack.getIndex()
+  const entry =
+    (macro.id && index.get(macro.id)) ||
+    index.find((i) => i.name === macro.name)
+  if (!entry) return false
+  const original = await pack.getDocument(entry._id)
   return (
     !!original &&
     original.type === "script" &&
