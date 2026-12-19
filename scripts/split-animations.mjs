@@ -1,7 +1,8 @@
 import * as fs from "fs";
 
 function convertName(name) {
-  return name.toLowerCase().trim().replaceAll(" ", "-");
+  // Colons are not allowed in filenames on Windows (entries like "Effect: Rage" were silently lost).
+  return name.toLowerCase().trim().replaceAll(":", "").replaceAll(" ", "-").replace(/-+/g, "-");
 }
 
 function separateAnimations(
