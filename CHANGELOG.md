@@ -1,5 +1,5 @@
 # Version 2.20.6 (Foundry 14 fork)
-- Restored 15 animation entries that were lost when the animations were split into per-file JSON in 2.20.0 (#211): any entry whose label contains a colon (e.g. "Effect: Rage", "Aura: Bane", "Aura: Bless", "Spell Effect: Shield", "Devise a Stratagem") produced an invalid filename on Windows and was dropped. Rage, Bane and Bless animations work again after running the module's autorec update menu.
+- Restored 15 animation entries that were lost when the animations were split into per-file JSON in 2.20.0 (#211). Fourteen had a colon in their label (e.g. "Effect: Rage", "Aura: Bane", "Aura: Bless", "Spell Effect: Shield"), which is not a valid filename on Windows, so those files were dropped. The 15th, "Devise a Stratagem", was also missing after the split (it has no colon, so the cause is unknown). Rage, Bane and Bless animations work again after running the module's autorec update menu.
 - `split-animations.mjs` now strips colons from file names.
 
 # Version 2.20.5 (Foundry 14 fork)
