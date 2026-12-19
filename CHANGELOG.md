@@ -1,3 +1,7 @@
+# Version 2.20.6 (Foundry 14 fork)
+- Restored 15 animation entries that were lost when the animations were split into per-file JSON in 2.20.0 (#211). Fourteen had a colon in their label (e.g. "Effect: Rage", "Aura: Bane", "Aura: Bless", "Spell Effect: Shield"), which is not a valid filename on Windows, so those files were dropped. The 15th, "Devise a Stratagem", was also missing after the split (it has no colon, so the cause is unknown). Rage, Bane and Bless animations work again after running the module's autorec update menu.
+- `split-animations.mjs` now strips colons from file names.
+
 # Version 2.20.5 (Foundry 14 fork)
 - Foundry 14.371 still refused bundled macros reached through Sequencer / Automated Animations (e.g. Bouncing Lightning for Electric Arc). Bundled macros now run directly instead of going through Foundry's approval check.
 
