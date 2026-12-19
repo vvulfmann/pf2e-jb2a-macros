@@ -23,29 +23,37 @@ function isBundledMacro(macro) {
   return macro?.pack === MODULE_PACK && macro.type === "script"
 }
 
-/** True for the pack document itself or an unmodified copy of it. */
-async function isBundledMacroOrCopy(macro) {
-  if (macro?.type !== "script") return false
-  if (isBundledMacro(macro)) return true
-  if (macro.pack) return false
-  const pack = game.packs.get(MODULE_PACK)
-  if (!pack) return false
-  // Match by id, or by name in case the copy did not keep its id.
-  const index = await pack.getIndex()
-  const entry =
-    (macro.id && index.get(macro.id)) ||
-    index.find((i) => i.name === macro.name)
-  if (!entry) return false
-  const original = await pack.getDocument(entry._id)
-  return (
-    !!original &&
-    original.type === "script" &&
-    original.name === macro.name &&
-    original.command === macro.command
-  )
+/**
+ * Returns the script to run when `macro` is the pack document itself or an
+ * unmodified copy of it, otherwise null. The returned string is the shipped
+ * command, read once here, so a copy edited after this check cannot change what
+ * runs. Any lookup failure returns null and Foundry's own execute takes over.
+ */
+async function getBundledCommand(macro) {
+  try {
+    if (macro?.type !== "script") return null
+    if (isBundledMacro(macro)) return macro.command
+    if (macro.pack) return null
+    const pack = game.packs.get(MODULE_PACK)
+    if (!pack) return null
+    // Match by id, or by name in case the copy did not keep its id.
+    const index = await pack.getIndex()
+    const entry =
+      (macro.id && index.get(macro.id)) ||
+      index.find((i) => i.name === macro.name)
+    if (!entry) return null
+    const original = await pack.getDocument(entry._id)
+    if (!original || original.type !== "script") return null
+    if (original.name !== macro.name || original.command !== macro.command)
+      return null
+    return original.command
+  } catch (err) {
+    console.warn("PF2e Animations | Could not look up bundled macro", err)
+    return null
+  }
 }
 
-function runBundledScript(macro, scope = {}) {
+function runBundledScript(macro, command, scope = {}) {
   // Context keys are Foundry's script parameters; whatever is left is the
   // macro's scope (some macros, e.g. Summon Anything, treat an empty scope as
   // a manual run).
@@ -70,7 +78,7 @@ function runBundledScript(macro, scope = {}) {
   }
 
   try {
-    const fn = new AsyncFunction(...RESERVED, ...names, `{${macro.command}\n}`)
+    const fn = new AsyncFunction(...RESERVED, ...names, `{${command}\n}`)
     // Not awaited: runtime rejections reach the caller, as with Foundry's own runner.
     return fn.call(macro, speaker, actor, token, character, rest, ...values)
   } catch (err) {
@@ -108,10 +116,11 @@ Hooks.once("init", () => {
     // permission and access to the macro, otherwise Foundry handles the denial.
     if (
       game.user.can("MACRO_SCRIPT") &&
-      this.testUserPermission(game.user, "LIMITED") &&
-      (await isBundledMacroOrCopy(this))
-    )
-      return runBundledScript(this, scope)
+      this.testUserPermission(game.user, "LIMITED")
+    ) {
+      const command = await getBundledCommand(this)
+      if (command != null) return runBundledScript(this, command, scope)
+    }
     return execute.call(this, scope, options)
   }
 })
