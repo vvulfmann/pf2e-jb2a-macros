@@ -19,35 +19,37 @@ function isBundledMacro(macro) {
   return macro?.pack === MODULE_PACK && macro.type === "script"
 }
 
-async function runBundledScript(macro, scope = {}) {
-  const speaker = scope.speaker ?? ChatMessage.implementation.getSpeaker()
-  const actor = scope.actor ?? game.actors.get(speaker.actor)
-  const token =
-    scope.token ?? (canvas.ready ? canvas.tokens.get(speaker.token) : null)
-  const character = scope.character ?? game.user.character
+function runBundledScript(macro, scope = {}) {
+  // Context keys are Foundry's script parameters; whatever is left is the
+  // macro's scope (some macros, e.g. Summon Anything, treat an empty scope as
+  // a manual run).
+  const { speaker: givenSpeaker, actor: givenActor, token: givenToken, character: givenCharacter, ...rest } = scope
+
+  // Resolve like Foundry does: a supplied token wins over the speaker's actor.
+  let token = givenToken ?? null
+  let actor = givenActor ?? token?.actor ?? null
+  const speaker =
+    givenSpeaker ?? ChatMessage.implementation.getSpeaker({ actor, token })
+  actor ??= game.actors.get(speaker.actor) ?? null
+  if (!token && canvas.ready) token = canvas.tokens.get(speaker.token) ?? null
+  const character = givenCharacter ?? game.user.character
 
   // Extra scope values (Sequencer passes `args`) become named parameters.
-  const names = Object.keys(scope).filter(
-    (k) => !RESERVED.includes(k) && /^[A-Za-z_$][\w$]*$/.test(k)
-  )
-  const fn = new AsyncFunction(
-    ...RESERVED,
-    ...names,
-    `{${macro.command}\n}`
-  )
+  // Most bundled macros read a bare `args`, so it is always defined.
+  const names = Object.keys(rest).filter((k) => /^[A-Za-z_$][\w$]*$/.test(k))
+  const values = names.map((k) => rest[k])
+  if (!names.includes("args")) {
+    names.push("args")
+    values.push([])
+  }
+
   try {
-    return await fn.call(
-      macro,
-      speaker,
-      actor,
-      token,
-      character,
-      scope,
-      ...names.map((k) => scope[k])
-    )
+    const fn = new AsyncFunction(...RESERVED, ...names, `{${macro.command}\n}`)
+    // Not awaited: runtime rejections reach the caller, as with Foundry's own runner.
+    return fn.call(macro, speaker, actor, token, character, rest, ...values)
   } catch (err) {
     ui.notifications.error(
-      `There was an error in your macro syntax. See the console (F12) for details`
+      "There was an error in your macro syntax. See the console (F12) for details"
     )
     console.error(err)
   }
@@ -76,7 +78,14 @@ Hooks.once("init", () => {
 
   const execute = proto.execute
   proto.execute = function (scope = {}, options = {}) {
-    if (isBundledMacro(this)) return runBundledScript(this, scope)
+    // Skip only the approval step: the user still needs the script-macro
+    // permission and access to the macro, otherwise Foundry handles the denial.
+    if (
+      isBundledMacro(this) &&
+      game.user.can("MACRO_SCRIPT") &&
+      this.testUserPermission(game.user, "LIMITED")
+    )
+      return runBundledScript(this, scope)
     return execute.call(this, scope, options)
   }
 })
