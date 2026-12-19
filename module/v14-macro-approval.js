@@ -8,8 +8,12 @@
  * These scripts ship inside this module (the same code that already runs on
  * every client), so running them needs no GM approval. For documents that live
  * in this module's own pack we therefore run the script directly, the same way
- * Foundry does, instead of going through Foundry's approval gate. Macros from
- * any other source are untouched and still follow Foundry's normal rules.
+ * Foundry does, instead of going through Foundry's approval gate. Sequencer
+ * (which Automated Animations uses) does not run the compendium document
+ * itself but a copy made with `new Macro(macroData)`, which has no `pack`; such
+ * a copy only counts when its id exists in this pack and its name, type and
+ * script are identical to the shipped macro. Macros from any other source are
+ * untouched and still follow Foundry's normal rules.
  */
 const MODULE_PACK = "pf2e-jb2a-macros.Macros"
 const RESERVED = ["speaker", "actor", "token", "character", "scope"]
@@ -19,7 +23,37 @@ function isBundledMacro(macro) {
   return macro?.pack === MODULE_PACK && macro.type === "script"
 }
 
-function runBundledScript(macro, scope = {}) {
+/**
+ * Returns the script to run when `macro` is the pack document itself or an
+ * unmodified copy of it, otherwise null. The returned string is the shipped
+ * command, read once here, so a copy edited after this check cannot change what
+ * runs. Any lookup failure returns null and Foundry's own execute takes over.
+ */
+async function getBundledCommand(macro) {
+  try {
+    if (macro?.type !== "script") return null
+    if (isBundledMacro(macro)) return macro.command
+    if (macro.pack) return null
+    const pack = game.packs.get(MODULE_PACK)
+    if (!pack) return null
+    // Match by id, or by name in case the copy did not keep its id.
+    const index = await pack.getIndex()
+    const entry =
+      (macro.id && index.get(macro.id)) ||
+      index.find((i) => i.name === macro.name)
+    if (!entry) return null
+    const original = await pack.getDocument(entry._id)
+    if (!original || original.type !== "script") return null
+    if (original.name !== macro.name || original.command !== macro.command)
+      return null
+    return original.command
+  } catch (err) {
+    console.warn("PF2e Animations | Could not look up bundled macro", err)
+    return null
+  }
+}
+
+function runBundledScript(macro, command, scope = {}) {
   // Context keys are Foundry's script parameters; whatever is left is the
   // macro's scope (some macros, e.g. Summon Anything, treat an empty scope as
   // a manual run).
@@ -44,7 +78,7 @@ function runBundledScript(macro, scope = {}) {
   }
 
   try {
-    const fn = new AsyncFunction(...RESERVED, ...names, `{${macro.command}\n}`)
+    const fn = new AsyncFunction(...RESERVED, ...names, `{${command}\n}`)
     // Not awaited: runtime rejections reach the caller, as with Foundry's own runner.
     return fn.call(macro, speaker, actor, token, character, rest, ...values)
   } catch (err) {
@@ -77,15 +111,16 @@ Hooks.once("init", () => {
   })
 
   const execute = proto.execute
-  proto.execute = function (scope = {}, options = {}) {
+  proto.execute = async function (scope = {}, options = {}) {
     // Skip only the approval step: the user still needs the script-macro
     // permission and access to the macro, otherwise Foundry handles the denial.
     if (
-      isBundledMacro(this) &&
       game.user.can("MACRO_SCRIPT") &&
       this.testUserPermission(game.user, "LIMITED")
-    )
-      return runBundledScript(this, scope)
+    ) {
+      const command = await getBundledCommand(this)
+      if (command != null) return runBundledScript(this, command, scope)
+    }
     return execute.call(this, scope, options)
   }
 })
