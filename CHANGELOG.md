@@ -1,3 +1,6 @@
+# Version 2.20.7 (Foundry 14 fork)
+- Fixed the "must be approved by a Gamemaster" warning still appearing for Rage, Concealed, Bouncing Lightning and others. Sequencer (used by Automated Animations) runs a copy of the compendium macro, not the compendium document, so the 2.20.5 fix never matched. Copies are now recognised when their id, name, type and script are identical to the macro shipped in this module's pack.
+
 # Version 2.20.6 (Foundry 14 fork)
 - Restored 15 animation entries that were lost when the animations were split into per-file JSON in 2.20.0 (#211). Fourteen had a colon in their label (e.g. "Effect: Rage", "Aura: Bane", "Aura: Bless", "Spell Effect: Shield"), which is not a valid filename on Windows, so those files were dropped. The 15th, "Devise a Stratagem", was also missing after the split (it has no colon, so the cause is unknown). Rage, Bane and Bless animations work again after running the module's autorec update menu.
 - `split-animations.mjs` now strips colons from file names.

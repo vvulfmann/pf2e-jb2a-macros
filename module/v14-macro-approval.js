@@ -8,8 +8,12 @@
  * These scripts ship inside this module (the same code that already runs on
  * every client), so running them needs no GM approval. For documents that live
  * in this module's own pack we therefore run the script directly, the same way
- * Foundry does, instead of going through Foundry's approval gate. Macros from
- * any other source are untouched and still follow Foundry's normal rules.
+ * Foundry does, instead of going through Foundry's approval gate. Sequencer
+ * (which Automated Animations uses) does not run the compendium document
+ * itself but a copy made with `new Macro(macroData)`, which has no `pack`; such
+ * a copy only counts when its id exists in this pack and its name, type and
+ * script are identical to the shipped macro. Macros from any other source are
+ * untouched and still follow Foundry's normal rules.
  */
 const MODULE_PACK = "pf2e-jb2a-macros.Macros"
 const RESERVED = ["speaker", "actor", "token", "character", "scope"]
@@ -17,6 +21,23 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 
 function isBundledMacro(macro) {
   return macro?.pack === MODULE_PACK && macro.type === "script"
+}
+
+/** True for the pack document itself or an unmodified copy of it. */
+async function isBundledMacroOrCopy(macro) {
+  if (macro?.type !== "script") return false
+  if (isBundledMacro(macro)) return true
+  if (macro.pack || !macro.id) return false
+  const pack = game.packs.get(MODULE_PACK)
+  if (!pack) return false
+  if (!(await pack.getIndex()).has(macro.id)) return false
+  const original = await pack.getDocument(macro.id)
+  return (
+    !!original &&
+    original.type === "script" &&
+    original.name === macro.name &&
+    original.command === macro.command
+  )
 }
 
 function runBundledScript(macro, scope = {}) {
@@ -77,13 +98,13 @@ Hooks.once("init", () => {
   })
 
   const execute = proto.execute
-  proto.execute = function (scope = {}, options = {}) {
+  proto.execute = async function (scope = {}, options = {}) {
     // Skip only the approval step: the user still needs the script-macro
     // permission and access to the macro, otherwise Foundry handles the denial.
     if (
-      isBundledMacro(this) &&
       game.user.can("MACRO_SCRIPT") &&
-      this.testUserPermission(game.user, "LIMITED")
+      this.testUserPermission(game.user, "LIMITED") &&
+      (await isBundledMacroOrCopy(this))
     )
       return runBundledScript(this, scope)
     return execute.call(this, scope, options)
