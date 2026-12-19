@@ -1,3 +1,6 @@
+# Version 2.20.4 (Foundry 14 fork)
+- Fixed `Macro "X" must be approved by a Gamemaster before you can execute it.` on Foundry v14.371+. The compendium macros have no real author, so v14 never treated them as approved; the module now marks its own bundled macros as approved. (Related: MrVauxs/pf2e-jb2a-macros#221)
+
 # Version 2.20.3
 - Bumped compatibility to v14. (Thanks @takaqiao!)
 

@@ -1,6 +1,6 @@
 {
     "id": "pf2e-jb2a-macros",
-    "title": "PF2e Animation Macros",
+    "title": "PF2e Animation Macros (Foundry 14 fork)",
     "description": "<p>A module dedicated to making PF2e shine.</p>",
     "version": "TO BE REPLACED",
     "authors": [
@@ -57,6 +57,7 @@
     },
     "esmodules": [
         "module/settings.js",
+        "module/v14-macro-approval.js",
         "module/pf2e-animations.js",
         "module/sequencer-extensions.js",
         "module/updateMenu.js",
