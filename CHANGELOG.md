@@ -1,3 +1,6 @@
+# Version 2.20.5 (Foundry 14 fork)
+- Foundry 14.371 still refused bundled macros reached through Sequencer / Automated Animations (e.g. Bouncing Lightning for Electric Arc). Bundled macros now run directly instead of going through Foundry's approval check.
+
 # Version 2.20.4 (Foundry 14 fork)
 - Fixed `Macro "X" must be approved by a Gamemaster before you can execute it.` on Foundry v14.371+. The compendium macros have no real author, so v14 never treated them as approved; the module now marks its own bundled macros as approved. (Related: MrVauxs/pf2e-jb2a-macros#221)
 
