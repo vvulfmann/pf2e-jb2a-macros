@@ -3,9 +3,10 @@
     "activeEffectType": "ontoken",
     "menu": "aefx",
     "macro": {
-        "enable": true,
-        "playWhen": "2",
-        "name": "Compendium.pf2e-jb2a-macros.Macros.Rage"
+        "enable": false,
+        "playWhen": "0",
+        "name": "",
+        "args": ""
     },
     "primary": {
         "video": {
@@ -14,8 +15,8 @@
             "animation": "curewounds",
             "variant": "01",
             "color": "blue",
-            "enableCustom": false,
-            "customPath": ""
+            "enableCustom": true,
+            "customPath": "jb2a.token_border.circle.static.orange.012"
         },
         "options": {
             "addTokenWidth": false,
@@ -27,24 +28,25 @@
             "isMasked": false,
             "isRadius": false,
             "isWait": false,
-            "opacity": 1,
-            "persistent": false,
+            "opacity": 0.8,
+            "persistent": true,
             "playbackRate": 1,
             "playOn": "source",
             "repeat": 1,
             "repeatDelay": 250,
-            "size": 1,
+            "size": 1.4,
             "unbindAlpha": true,
             "unbindVisibility": true,
             "zIndex": 1
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.8,
+            "file": "psfx.class-features.divine-smite.v1"
         }
     },
     "secondary": {

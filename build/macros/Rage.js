@@ -29,16 +29,12 @@ let preload = [
   "jb2a.impact.ground_crack.orange.01",
   "jb2a.impact.ground_crack.still_frame.01",
   "jb2a.wind_stream.white",
-  "psfx.creature.dragons.roar.large",
 ].concat(assets)
 
 await Sequencer.Preloader.preloadForClients(preload)
 
 if (args[0] === "on" || testArgs === "on") {
   new Sequence({ moduleName: "PF2e Animations", softFail: true })
-    .sound()
-    .file("psfx.creature.dragons.roar.large")
-    .volume(0.8)
     .effect()
     .file("jb2a.extras.tmfx.outpulse.circle.02.normal")
     .atLocation(tokenD)
