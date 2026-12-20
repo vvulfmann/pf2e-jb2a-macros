@@ -1,5 +1,5 @@
 # Version 2.20.8 (Foundry 14 fork)
-- Added PSFX sound effects to animations the party uses that had none: Rage (a dragon roar, inside the Rage macro), Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
+- Added PSFX sound effects to animations the party uses that had none: Rage (a large dragon roar, preloaded, inside the Rage macro), Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
 
 # Version 2.20.7 (Foundry 14 fork)
 - Fixed the "must be approved by a Gamemaster" warning still appearing for Rage, Concealed, Bouncing Lightning and others. Sequencer (used by Automated Animations) runs a copy of the compendium macro, not the compendium document, so the 2.20.5 fix never matched. Copies are now recognised when their id, name, type and script are identical to the macro shipped in this module's pack.
