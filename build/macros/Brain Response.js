@@ -110,6 +110,9 @@ if (text.length < 3) text = [text, text, text].flat()
 let time = text.length * 1000
 
 const seq = new Sequence({ moduleName: "PF2e Animations", softFail: true })
+  .sound()
+  .file("psfx.cantrips.mind-sliver.v1")
+  .volume(0.6)
   .effect()
   .file("jb2a.screen_overlay.01.bad_omen.dark_black")
   .screenSpace()

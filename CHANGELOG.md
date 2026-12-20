@@ -1,3 +1,9 @@
+# Version 2.20.8 (Foundry 14 fork)
+- Rage no longer uses its macro: it is now a regular Automated Animations entry (persistent dark red token border, a ground crack and rising red particles) with a PSFX sound set on the entry. Also added PSFX sound effects to other animations the party uses that had none: Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
+- Rage's border now uses a JB2A Patreon file, so it needs the JB2A Patreon module (the free-JB2A fallback in the old macro is gone).
+- Filled in sounds for the remaining spell, ability and beneficial-effect animations that had none (about 75 entries, e.g. Fireball preset, Flurry of Blows, Prestidigitation, Restoration, Heroism, Mage Armor, Sanctuary, the mutagens). Conditions such as Frightened and Prone stay silent, and macro-only entries (summons, forms, songs) are unchanged because Automated Animations does not play sound for them.
+- Animation sounds are now preloaded a few seconds after the world loads (Automated Animations and PSFX do not do this), so the first play of a sound is no longer late.
+
 # Version 2.20.7 (Foundry 14 fork)
 - Fixed the "must be approved by a Gamemaster" warning still appearing for Rage, Concealed, Bouncing Lightning and others. Sequencer (used by Automated Animations) runs a copy of the compendium macro, not the compendium document, so the 2.20.5 fix never matched. Copies are now recognised when their id, name, type and script are identical to the macro shipped in this module's pack.
 

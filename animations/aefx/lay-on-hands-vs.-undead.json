@@ -57,10 +57,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.impacts.magicaleffects.necrotic",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.75,
             "repeat": 1,
             "repeatDelay": 250
         },
@@ -126,8 +126,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 12,
-        "moduleVersion": "2.6.6",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Lay on Hands Vs. Undead",
         "menu": "aefx"
     }

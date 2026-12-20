@@ -57,10 +57,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.1st-level-spells.bless.v1",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.75,
             "repeat": 1,
             "repeatDelay": 250
         },
@@ -127,8 +127,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 295,
-        "moduleVersion": "2.9.5",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Spell Effect: Bless",
         "menu": "aefx"
     },

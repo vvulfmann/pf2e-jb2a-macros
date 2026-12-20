@@ -58,12 +58,13 @@
             "customPath": "jb2a.melee_attack.06.shield.04"
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.9,
+            "file": "psfx.impacts.bludgeoning.v1"
         },
         "options": {
             "contrast": 0,
@@ -215,8 +216,8 @@
     },
     "metaData": {
         "name": "PF2e Animations",
-        "moduleVersion": "2.20.1",
-        "version": 2201,
+        "moduleVersion": "2.20.8",
+        "version": 2208,
         "label": "Shielding Strike",
         "menu": "melee"
     }

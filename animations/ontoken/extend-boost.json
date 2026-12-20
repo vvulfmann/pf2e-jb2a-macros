@@ -35,12 +35,13 @@
             "customPath": ""
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.75,
+            "file": "psfx.conditions.boon.004.01"
         },
         "options": {
             "addTokenWidth": false,
@@ -202,8 +203,8 @@
     },
     "metaData": {
         "name": "PF2e Animations",
-        "moduleVersion": "2.20.1",
-        "version": 2201,
+        "moduleVersion": "2.20.8",
+        "version": 2208,
         "label": "Extend Boost",
         "menu": "ontoken"
     }

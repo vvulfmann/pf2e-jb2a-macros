@@ -206,7 +206,7 @@
         "label": "Recall Knowledge",
         "menu": "ontoken",
         "name": "PF2e Animations",
-        "moduleVersion": "2.11.0",
-        "version": 1
+        "moduleVersion": "2.20.8",
+        "version": 2208
     }
 }

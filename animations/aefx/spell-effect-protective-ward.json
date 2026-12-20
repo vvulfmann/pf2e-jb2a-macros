@@ -22,12 +22,12 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.magic-signs.circle.v1.abjuration.complete",
             "startTime": 0,
             "repeat": 1,
             "repeatDelay": 250,
-            "volume": 1
+            "volume": 0.75
         },
         "video": {
             "dbSection": "static",
@@ -123,8 +123,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 13,
-        "moduleVersion": "2.11.0",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Spell Effect: Protective Ward",
         "menu": "aefx"
     },

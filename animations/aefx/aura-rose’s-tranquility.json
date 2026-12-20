@@ -38,12 +38,13 @@
             "zIndex": 1
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.7,
+            "file": "psfx.conditions.boon.009.01"
         }
     },
     "secondary": {
@@ -132,7 +133,7 @@
         "label": "Aura: Rose’s Tranquility",
         "menu": "aefx",
         "name": "PF2e Animations",
-        "moduleVersion": "2.8.4",
-        "version": 284
+        "moduleVersion": "2.20.8",
+        "version": 2208
     }
 }

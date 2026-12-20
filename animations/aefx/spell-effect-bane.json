@@ -57,10 +57,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.magic-signs.rune.v1.necromancy.intro",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.75,
             "repeat": 1,
             "repeatDelay": 250
         },
@@ -138,7 +138,7 @@
         "label": "Spell Effect: Bane",
         "menu": "aefx",
         "name": "PF2e Animations",
-        "moduleVersion": "2.9.0",
-        "version": 290
+        "moduleVersion": "2.20.8",
+        "version": 2208
     }
 }

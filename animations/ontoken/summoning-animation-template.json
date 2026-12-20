@@ -2,8 +2,8 @@
     "label": "Summoning Animation Template",
     "metaData": {
         "name": "PF2e Animations",
-        "moduleVersion": "2.20.0",
-        "version": 2200,
+        "moduleVersion": "2.20.8",
+        "version": 2208,
         "label": "Summoning Animation Template",
         "menu": "ontoken"
     },
@@ -42,12 +42,13 @@
             "customPath": ""
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.75,
+            "file": "psfx.magic-signs.circle.v1.conjuration.complete"
         },
         "options": {
             "addTokenWidth": true,

@@ -35,12 +35,13 @@
             "customPath": ""
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.75,
+            "file": "psfx.magic-signs.circle.v1.conjuration.complete"
         },
         "options": {
             "addTokenWidth": true,
@@ -188,7 +189,7 @@
         "label": "Summoning Animation Template (Summon Animal)",
         "menu": "ontoken",
         "name": "PF2e Animations",
-        "moduleVersion": "2.8.4",
-        "version": 284
+        "moduleVersion": "2.20.8",
+        "version": 2208
     }
 }
