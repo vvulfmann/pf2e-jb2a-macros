@@ -16,7 +16,7 @@
             "variant": "01",
             "color": "blue",
             "enableCustom": true,
-            "customPath": "jb2a.token_border.circle.static.orange.012"
+            "customPath": "modules/jb2a_patreon/Library/Generic/Token_Border/TokenBorderCircle_09_Dark_Red_400x400.webm"
         },
         "options": {
             "addTokenWidth": false,
@@ -46,19 +46,19 @@
             "repeatDelay": 250,
             "startTime": 0,
             "volume": 0.8,
-            "file": "psfx.class-features.divine-smite.v1"
+            "file": "modules/psfx-patreon/library/class-features/divine-smite/v1/divine-smite-target-01.ogg"
         }
     },
     "secondary": {
-        "enable": false,
+        "enable": true,
         "video": {
             "dbSection": "static",
             "menuType": "spell",
             "animation": "curewounds",
             "variant": "01",
             "color": "blue",
-            "enableCustom": false,
-            "customPath": ""
+            "enableCustom": true,
+            "customPath": "jb2a.impact.ground_crack.orange.01"
         },
         "sound": {
             "enable": false,
@@ -72,8 +72,8 @@
             "addTokenWidth": false,
             "anchor": "0.5",
             "delay": 0,
-            "elevation": 1000,
-            "fadeIn": 250,
+            "elevation": 0,
+            "fadeIn": 0,
             "fadeOut": 500,
             "isMasked": false,
             "isRadius": true,
@@ -81,8 +81,8 @@
             "opacity": 1,
             "repeat": 1,
             "repeatDelay": 250,
-            "size": 1.5,
-            "zIndex": 1
+            "size": 3.5,
+            "zIndex": 0
         }
     },
     "soundOnly": {
@@ -96,15 +96,15 @@
         }
     },
     "source": {
-        "enable": false,
+        "enable": true,
         "video": {
             "dbSection": "static",
             "menuType": "spell",
             "animation": "curewounds",
             "variant": "01",
             "color": "blue",
-            "enableCustom": false,
-            "customPath": ""
+            "enableCustom": true,
+            "customPath": "jb2a.particles.outward.orange.01.03"
         },
         "sound": {
             "enable": false,
@@ -119,16 +119,19 @@
             "anchor": "0.5",
             "delay": 0,
             "elevation": 1000,
-            "fadeIn": 250,
-            "fadeOut": 500,
+            "fadeIn": 200,
+            "fadeOut": 1500,
             "isMasked": false,
             "isRadius": false,
-            "isWait": true,
+            "isWait": false,
             "opacity": 1,
             "repeat": 1,
             "repeatDelay": 250,
-            "size": 1,
-            "zIndex": 1
+            "size": 2.5,
+            "zIndex": 1,
+            "persistent": false,
+            "tint": true,
+            "tintColor": "#ff0000"
         }
     },
     "metaData": {

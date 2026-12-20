@@ -1,5 +1,5 @@
 # Version 2.20.8 (Foundry 14 fork)
-- Rage no longer uses its macro: it is now a regular Automated Animations entry (persistent orange token border) with a PSFX sound set on the entry. Also added PSFX sound effects to other animations the party uses that had none: Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
+- Rage no longer uses its macro: it is now a regular Automated Animations entry (persistent dark red token border, a ground crack and rising red particles) with a PSFX sound set on the entry. Also added PSFX sound effects to other animations the party uses that had none: Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
 - Animation sounds are now preloaded a few seconds after the world loads (Automated Animations and PSFX do not do this), so the first play of a sound is no longer late.
 
 # Version 2.20.7 (Foundry 14 fork)
