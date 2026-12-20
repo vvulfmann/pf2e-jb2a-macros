@@ -38,13 +38,12 @@
             "zIndex": 1
         },
         "sound": {
-            "enable": true,
+            "enable": false,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.7,
-            "file": "psfx.cantrips.toll-the-dead.rasping-whispers.001"
+            "volume": 0.75
         }
     },
     "secondary": {

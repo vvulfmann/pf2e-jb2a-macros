@@ -22,12 +22,12 @@
         },
         "sound": {
             "delay": 0,
-            "enable": true,
-            "file": "psfx.magic-signs.circle.v1.abjuration.complete",
+            "enable": false,
+            "file": "",
             "startTime": 0,
             "repeat": 1,
             "repeatDelay": 250,
-            "volume": 0.75
+            "volume": 1
         },
         "video": {
             "dbSection": "static",

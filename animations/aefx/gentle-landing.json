@@ -57,10 +57,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": true,
-            "file": "psfx.cantrips.gust.v1",
+            "enable": false,
+            "file": "",
             "startTime": 0,
-            "volume": 0.7,
+            "volume": 1,
             "repeat": 1,
             "repeatDelay": 250
         },
