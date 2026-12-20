@@ -15,10 +15,10 @@
             },
             "sound": {
                 "delay": 0,
-                "enable": false,
-                "file": "",
+                "enable": true,
+                "file": "psfx.casting.fire.001",
                 "startTime": 0,
-                "volume": 1,
+                "volume": 0.8,
                 "repeat": 1,
                 "repeatDelay": 250
             }
@@ -62,8 +62,8 @@
             },
             "sound": {
                 "delay": 0,
-                "enable": false,
-                "file": "",
+                "enable": true,
+                "file": "psfx.3rd-level-spells.fireball.v1.001.explosion",
                 "startTime": 0,
                 "volume": 1,
                 "repeat": 1,
