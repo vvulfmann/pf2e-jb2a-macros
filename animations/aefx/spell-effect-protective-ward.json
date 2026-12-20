@@ -123,8 +123,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 13,
-        "moduleVersion": "2.11.0",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Spell Effect: Protective Ward",
         "menu": "aefx"
     },

@@ -127,8 +127,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 12,
-        "moduleVersion": "2.6.6",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Cognitive Mutagen",
         "menu": "aefx"
     }

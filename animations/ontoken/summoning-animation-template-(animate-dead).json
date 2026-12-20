@@ -189,7 +189,7 @@
         "label": "Summoning Animation Template (Animate Dead)",
         "menu": "ontoken",
         "name": "PF2e Animations",
-        "moduleVersion": "2.8.4",
-        "version": 284
+        "moduleVersion": "2.20.8",
+        "version": 2208
     }
 }

@@ -8,12 +8,23 @@ const MENUS = ["melee", "range", "ontoken", "templatefx", "aura", "preset", "aef
 const AUDIO = /\.(ogg|wav|mp3|flac|m4a|webm)$/i
 const BATCH_SIZE = 8
 
+// Sounds that macro-only entries play from inside their macro. Automated
+// Animations does not play (or know about) these, so list them here.
+const MACRO_SOUNDS = {
+  "Sudden Charge": ["psfx.weapon-swooshes.light.v1.group03"],
+  "Brain Response": ["psfx.cantrips.mind-sliver.v1"],
+}
+
 function collectSoundFiles() {
   const files = new Set()
   const walk = (obj) => {
     if (!obj || typeof obj !== "object") return
     if (obj.sound?.enable && typeof obj.sound.file === "string" && obj.sound.file)
       files.add(obj.sound.file)
+    if (obj.macro?.enable && typeof obj.macro.name === "string") {
+      for (const [macro, keys] of Object.entries(MACRO_SOUNDS))
+        if (obj.macro.name.endsWith(`.${macro}`)) keys.forEach((k) => files.add(k))
+    }
     for (const value of Object.values(obj)) if (value && typeof value === "object") walk(value)
   }
   for (const menu of MENUS) {

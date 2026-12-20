@@ -127,8 +127,8 @@
     "activeEffectType": "ontoken",
     "metaData": {
         "name": "PF2e Animations",
-        "version": 295,
-        "moduleVersion": "2.9.5",
+        "version": 2208,
+        "moduleVersion": "2.20.8",
         "label": "Spell Effect: Bless",
         "menu": "aefx"
     },

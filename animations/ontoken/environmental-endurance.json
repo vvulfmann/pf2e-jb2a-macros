@@ -218,8 +218,8 @@
     },
     "metaData": {
         "name": "PF2e Animations",
-        "moduleVersion": "2.20.0",
-        "version": 2200,
+        "moduleVersion": "2.20.8",
+        "version": 2208,
         "label": "Environmental Endurance",
         "menu": "ontoken"
     }

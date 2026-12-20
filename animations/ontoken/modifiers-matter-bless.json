@@ -205,8 +205,8 @@
         "label": "Modifiers Matter: Bless",
         "menu": "ontoken",
         "name": "PF2e Animations",
-        "moduleVersion": "2.10.9",
-        "version": 2110
+        "moduleVersion": "2.20.8",
+        "version": 2208
     },
     "advanced": {
         "exactMatch": false,

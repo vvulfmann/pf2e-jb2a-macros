@@ -128,8 +128,8 @@
         "label": "Spell Effect: Shield",
         "menu": "aefx",
         "name": "PF2e Animations",
-        "moduleVersion": "2.9.1",
-        "version": 291
+        "moduleVersion": "2.20.8",
+        "version": 2208
     },
     "advanced": {
         "exactMatch": true,
