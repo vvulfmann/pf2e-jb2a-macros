@@ -74,10 +74,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.casting.generic-v2.001",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.5,
             "repeat": 1,
             "repeatDelay": 250
         },

@@ -46,10 +46,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.1st-level-spells.shield-spell.intro.v1.001",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.75,
             "repeat": 1,
             "repeatDelay": 250
         },

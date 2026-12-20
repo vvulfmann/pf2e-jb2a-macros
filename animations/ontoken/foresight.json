@@ -45,10 +45,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "modules/pf2e-jb2a-macros/assets/sounds/reload-*.wav",
+            "enable": true,
+            "file": "psfx.magic-signs.circle.v1.divination.complete",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.7,
             "repeat": 1,
             "repeatDelay": 250
         },

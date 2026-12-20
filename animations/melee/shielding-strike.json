@@ -58,12 +58,13 @@
             "customPath": "jb2a.melee_attack.06.shield.04"
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.9,
+            "file": "psfx.impacts.bludgeoning.v1"
         },
         "options": {
             "contrast": 0,

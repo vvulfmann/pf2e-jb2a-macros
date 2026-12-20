@@ -48,10 +48,10 @@
         },
         "sound": {
             "delay": 0,
-            "enable": false,
-            "file": "",
+            "enable": true,
+            "file": "psfx.musical-instruments.lute.01.strummed",
             "startTime": 0,
-            "volume": 1,
+            "volume": 0.75,
             "repeat": 1,
             "repeatDelay": 250
         },
