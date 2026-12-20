@@ -38,12 +38,13 @@
             "zIndex": 1
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.75,
+            "file": "psfx.1st-level-spells.shield-spell.intro.v1.001"
         }
     },
     "secondary": {
