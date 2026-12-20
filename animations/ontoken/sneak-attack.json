@@ -33,12 +33,13 @@
             "customPath": "jb2a.sneak_attack."
         },
         "sound": {
-            "enable": false,
+            "enable": true,
             "delay": 0,
             "repeat": 1,
             "repeatDelay": 250,
             "startTime": 0,
-            "volume": 0.75
+            "volume": 0.75,
+            "file": "psfx.impacts.slashing.v1"
         },
         "options": {
             "addTokenWidth": false,

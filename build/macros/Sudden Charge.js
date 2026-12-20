@@ -41,6 +41,9 @@ for (let i = 0; i < 2; i++) {
       x: -(canvas.scene.grid.size / 2),
       y: -(canvas.scene.grid.size / 2),
     })
+    .sound()
+    .file("psfx.weapon-swooshes.light.v1.group03")
+    .volume(0.8)
     .effect()
     .file("jb2a.gust_of_wind.veryfast")
     .atLocation(tokenD, { cacheLocation: true })
