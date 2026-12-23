@@ -1,3 +1,6 @@
+# Version 2.20.9 (Foundry 14 fork)
+- Fixed `Macro "Raise a Shield" must be approved by a Gamemaster`. That animation runs a PF2e system macro, which the earlier fixes did not cover (they only handled this module's own macros). Unmodified copies of PF2e's action and system macros (also used by Treat Wounds) now run without the approval step.
+
 # Version 2.20.8 (Foundry 14 fork)
 - Rage no longer uses its macro: it is now a regular Automated Animations entry (persistent dark red token border, a ground crack and rising red particles) with a PSFX sound set on the entry. Also added PSFX sound effects to other animations the party uses that had none: Sudden Charge, Recall Knowledge, Guidance, Sure Strike, Lay on Hands (effect), Mystic Armor, Charm, Sneak Attack and Read Aura. Run the module's autorec update menu to pick up the entry changes.
 - Rage's border now uses a JB2A Patreon file, so it needs the JB2A Patreon module (the free-JB2A fallback in the old macro is gone).

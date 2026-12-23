@@ -12,10 +12,16 @@
  * (which Automated Animations uses) does not run the compendium document
  * itself but a copy made with `new Macro(macroData)`, which has no `pack`; such
  * a copy only counts when its id exists in this pack and its name, type and
- * script are identical to the shipped macro. Macros from any other source are
- * untouched and still follow Foundry's normal rules.
+ * script are identical to the shipped macro.
+ *
+ * Some entries run a PF2e system macro instead (Raise a Shield, Treat Wounds).
+ * Sequencer copies those too, so unmodified copies of the system's macros are
+ * treated the same way. Macros from any other source are untouched and still
+ * follow Foundry's normal rules.
  */
 const MODULE_PACK = "pf2e-jb2a-macros.Macros"
+// Packs whose unmodified macro copies may run without approval.
+const TRUSTED_PACKS = [MODULE_PACK, "pf2e.action-macros", "pf2e.pf2e-macros"]
 const RESERVED = ["speaker", "actor", "token", "character", "scope"]
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 
@@ -24,29 +30,35 @@ function isBundledMacro(macro) {
 }
 
 /**
- * Returns the script to run when `macro` is the pack document itself or an
- * unmodified copy of it, otherwise null. The returned string is the shipped
- * command, read once here, so a copy edited after this check cannot change what
- * runs. Any lookup failure returns null and Foundry's own execute takes over.
+ * Returns the script to run when `macro` is this module's pack document or an
+ * unmodified copy of a macro in a trusted pack, otherwise null. The returned
+ * string is the shipped command, read once here, so a copy edited after this
+ * check cannot change what runs. Any lookup failure returns null and Foundry's
+ * own execute takes over.
  */
 async function getBundledCommand(macro) {
   try {
     if (macro?.type !== "script") return null
     if (isBundledMacro(macro)) return macro.command
     if (macro.pack) return null
-    const pack = game.packs.get(MODULE_PACK)
-    if (!pack) return null
-    // Match by id, or by name in case the copy did not keep its id.
-    const index = await pack.getIndex()
-    const entry =
-      (macro.id && index.get(macro.id)) ||
-      index.find((i) => i.name === macro.name)
-    if (!entry) return null
-    const original = await pack.getDocument(entry._id)
-    if (!original || original.type !== "script") return null
-    if (original.name !== macro.name || original.command !== macro.command)
-      return null
-    return original.command
+    for (const packId of TRUSTED_PACKS) {
+      const pack = game.packs.get(packId)
+      if (!pack) continue
+      // Match by id, or by name in case the copy did not keep its id.
+      const index = await pack.getIndex()
+      const entry =
+        (macro.id && index.get(macro.id)) ||
+        index.find((i) => i.name === macro.name)
+      if (!entry) continue
+      const original = await pack.getDocument(entry._id)
+      if (
+        original?.type === "script" &&
+        original.name === macro.name &&
+        original.command === macro.command
+      )
+        return original.command
+    }
+    return null
   } catch (err) {
     console.warn("PF2e Animations | Could not look up bundled macro", err)
     return null
