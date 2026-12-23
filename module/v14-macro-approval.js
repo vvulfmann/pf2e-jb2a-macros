@@ -14,14 +14,13 @@
  * a copy only counts when its id exists in this pack and its name, type and
  * script are identical to the shipped macro.
  *
- * Some entries run a PF2e system macro instead (Raise a Shield, Treat Wounds).
- * Sequencer copies those too, so unmodified copies of the system's macros are
- * treated the same way. Macros from any other source are untouched and still
- * follow Foundry's normal rules.
+ * The same happens to any compendium macro Sequencer runs, whichever package
+ * ships it (e.g. PF2e's Raise a Shield). So an unmodified copy of a macro from
+ * any installed system or module compendium is treated the same way. World
+ * compendiums and hand-written or edited macros still follow Foundry's normal
+ * rules.
  */
 const MODULE_PACK = "pf2e-jb2a-macros.Macros"
-// Packs whose unmodified macro copies may run without approval.
-const TRUSTED_PACKS = [MODULE_PACK, "pf2e.action-macros", "pf2e.pf2e-macros"]
 const RESERVED = ["speaker", "actor", "token", "character", "scope"]
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 
@@ -31,7 +30,7 @@ function isBundledMacro(macro) {
 
 /**
  * Returns the script to run when `macro` is this module's pack document or an
- * unmodified copy of a macro in a trusted pack, otherwise null. The returned
+ * unmodified copy of a macro shipped by a system or module, otherwise null. The returned
  * string is the shipped command, read once here, so a copy edited after this
  * check cannot change what runs. Any lookup failure returns null and Foundry's
  * own execute takes over.
@@ -41,9 +40,12 @@ async function getBundledCommand(macro) {
     if (macro?.type !== "script") return null
     if (isBundledMacro(macro)) return macro.command
     if (macro.pack) return null
-    for (const packId of TRUSTED_PACKS) {
-      const pack = game.packs.get(packId)
-      if (!pack) continue
+    const packs = [...game.packs.values()].filter(
+      (p) =>
+        p.documentName === "Macro" &&
+        ["system", "module"].includes(p.metadata.packageType)
+    )
+    for (const pack of packs) {
       // Match by id, or by name in case the copy did not keep its id.
       const index = await pack.getIndex()
       const entry =
